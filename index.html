@@ -1422,6 +1422,7 @@ window.__QURAN_DATA__={"reciters":[{"id":"husary_muallim","k":"h","name":"الح
 <script>
 (function () {
   "use strict";
+  var BASE = "https://daralrayan.surge.sh/";
 
   var KEY = "daralrayan.v1";
   var state = {
@@ -1648,7 +1649,7 @@ window.__QURAN_DATA__={"reciters":[{"id":"husary_muallim","k":"h","name":"الح
 
   function audioUrl() {
     var s = DB.surahs[cur.surah];
-    return "audio/" + state.reciter + "/" + s.n + "/" + s.a[cur.ayah].i + ".mp3";
+    return BASE + "audio/" + state.reciter + "/" + s.n + "/" + s.a[cur.ayah].i + ".mp3";
   }
 
   var preloads = {};
@@ -1658,7 +1659,7 @@ window.__QURAN_DATA__={"reciters":[{"id":"husary_muallim","k":"h","name":"الح
     for (var k = 1; k <= 2; k++) {
       var idx = cur.ayah + k;
       if (idx >= s.a.length) break;
-      var url = "audio/" + state.reciter + "/" + s.n + "/" + s.a[idx].i + ".mp3";
+      var url = BASE + "audio/" + state.reciter + "/" + s.n + "/" + s.a[idx].i + ".mp3";
       if (preloads[url]) continue;
       try {
         var a = new Audio();
@@ -1891,7 +1892,7 @@ window.__QURAN_DATA__={"reciters":[{"id":"husary_muallim","k":"h","name":"الح
     var out = [];
     if (!DB) return out;
     Object.keys(DB.surahs).forEach(function (n) {
-      DB.surahs[n].a.forEach(function (a) { out.push("audio/" + rec + "/" + n + "/" + a.i + ".mp3"); });
+      DB.surahs[n].a.forEach(function (a) { out.push(BASE + "audio/" + rec + "/" + n + "/" + a.i + ".mp3"); });
     });
     return out;
   }
@@ -1899,7 +1900,7 @@ window.__QURAN_DATA__={"reciters":[{"id":"husary_muallim","k":"h","name":"الح
     if (!window.caches || !DB || !navigator.onLine) return;
     caches.open(AUDIO_CACHE).then(function (c) {
       DB.surahs[n].a.forEach(function (a) {
-        var u = "audio/" + state.reciter + "/" + n + "/" + a.i + ".mp3";
+        var u = BASE + "audio/" + state.reciter + "/" + n + "/" + a.i + ".mp3";
         c.match(u).then(function (hit) {
           if (hit) return;
           return fetch(u, { cache: "reload" }).then(function (r) { if (r && r.ok) return c.put(u, r); }).catch(function () {});
